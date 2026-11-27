@@ -12,7 +12,10 @@ window.WEDDING = {
   // Where RSVPs are sent. Leave empty for demo mode: the form works but
   // nothing is saved. Paste a Google Apps Script web-app URL or a
   // Formspree form URL here. See invite/README.md.
-  rsvpEndpoint: ''
+  rsvpEndpoint: '',
+
+  // Used by letter.html's "time together" counter. PLACEHOLDER: set the day you got together.
+  together: '2019-06-01T00:00:00+10:00'
 };
 
 (function () {
@@ -70,11 +73,13 @@ window.WEDDING = {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form.elements.website.value) return; // spam trap, humans never fill it
+    if (!form.reportValidity()) return;        // name, email, yes/no are required
+    var ko = document.documentElement.dataset.lang === 'ko';
 
     var data = new URLSearchParams(new FormData(form));
     data.append('submitted', new Date().toISOString());
     button.disabled = true;
-    status.textContent = 'Sending…';
+    status.textContent = ko ? '전송 중…' : 'Sending…';
 
     var send;
     if (!W.rsvpEndpoint) {
@@ -89,10 +94,15 @@ window.WEDDING = {
     }
 
     send.then(function () {
-      var first = (form.elements.guest_name.value.trim().split(/\s+/)[0]) || 'friend';
-      var msg = attending() === 'yes'
-        ? 'Thank you, ' + first + '. We can’t wait to celebrate with you.'
-        : 'Thank you, ' + first + '. We’ll miss you, and we’re grateful you let us know.';
+      var full = form.elements.guest_name.value.trim();
+      var first = full.split(/\s+/)[0] || 'friend';
+      var msg = ko
+        ? (attending() === 'yes'
+          ? full + '님, 소중한 걸음 기다리겠습니다. 감사합니다.'
+          : full + '님, 마음 전해주셔서 감사합니다.')
+        : (attending() === 'yes'
+          ? 'Thank you, ' + first + '. We can’t wait to celebrate with you.'
+          : 'Thank you, ' + first + '. We’ll miss you, and we’re grateful you let us know.');
       thanks.querySelector('[data-thanks-msg]').textContent = msg;
       var demo = thanks.querySelector('[data-demo]');
       if (demo) demo.hidden = !!W.rsvpEndpoint;
@@ -101,7 +111,9 @@ window.WEDDING = {
       document.dispatchEvent(new CustomEvent('rsvp:sent', { detail: { attending: attending() } }));
     }).catch(function () {
       button.disabled = false;
-      status.textContent = 'That didn’t go through. Check your connection and try again.';
+      status.textContent = ko
+        ? '전송되지 않았어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'
+        : 'That didn’t go through. Check your connection and try again.';
     });
   });
 

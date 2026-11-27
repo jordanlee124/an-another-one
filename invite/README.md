@@ -1,5 +1,7 @@
 # Jordan & Lena wedding invite
 
+**Main invite: `letter.html`.** It's bilingual (Korean/English toggle), with a handwriting intro, calendar and D-day, directions, couple profiles, time-together counter and timeline, gallery, RSVP pop-up, gift accounts and guestbook. Everything highlighted in yellow is a placeholder to fill in. Set the `together` date in `wedding.js`.
+
 All designs share one settings file (`wedding.js`).
 
 Photo-led designs (photos in `photos/`; `photos.js` picks one):
@@ -41,14 +43,39 @@ Some text is written directly in the HTML and must be edited there too: the RSVP
 4. Send yourself a test RSVP and check that a row appears in the sheet.
 
 ```js
+var RSVP_COLS = ['submitted', 'guest_name', 'email', 'contact', 'side', 'attending', 'guests', 'dietary', 'message', 'design'];
+var GB_COLS = ['submitted', 'name', 'message'];
+
+function sheet(name, cols) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sh.getLastRow() === 0) sh.appendRow(cols);
+  return sh;
+}
+
 function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  var cols = ['submitted', 'guest_name', 'email', 'attending', 'guests', 'dietary', 'message', 'design'];
-  if (sheet.getLastRow() === 0) sheet.appendRow(cols);
-  sheet.appendRow(cols.map(function (c) { return e.parameter[c] || ''; }));
+  var p = e.parameter;
+  if (p.type === 'guestbook') {
+    var name = String(p.name || '').slice(0, 30), message = String(p.message || '').slice(0, 300);
+    if (name && message) sheet('Guestbook', GB_COLS).appendRow([p.submitted || new Date().toISOString(), name, message]);
+  } else {
+    sheet('RSVP', RSVP_COLS).appendRow(RSVP_COLS.map(function (c) { return p[c] || ''; }));
+  }
   return ContentService.createTextOutput('ok');
 }
+
+// The guestbook on letter.html reads messages from here.
+function doGet(e) {
+  var rows = [];
+  if (e.parameter.type === 'guestbook') {
+    var values = sheet('Guestbook', GB_COLS).getDataRange().getValues().slice(1);
+    rows = values.map(function (r) { return { submitted: r[0], name: r[1], message: r[2] }; });
+  }
+  return ContentService.createTextOutput(JSON.stringify(rows)).setMimeType(ContentService.MimeType.JSON);
+}
 ```
+
+RSVPs land on an **RSVP** tab and guestbook messages on a **Guestbook** tab. To hide an unkind guestbook message, delete its row in the sheet.
 
 Google Apps Script doesn't let the page read its reply, so the page shows "thank you" once the request is sent. That's why the test in step 4 matters.
 
