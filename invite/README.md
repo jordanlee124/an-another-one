@@ -1,6 +1,18 @@
 # Jordan & Cindy wedding invite
 
-Four designs share one settings file:
+All designs share one settings file (`wedding.js`).
+
+Photo-led designs (photos in `photos/`; `photos.js` picks one):
+
+| File | Vibe | Default photo |
+|---|---|---|
+| `garden.html` | Garden Arch: photo in a chapel-window arch, sage and petal pink | park |
+| `sparkler.html` | Sparkler: blue-hour night, gold drifting sparks | beach |
+| `cover.html` | The Wedding Issue: magazine cover plus tear-off reply card | steps |
+
+To change a page's photo, edit `data-photo` on its `<body>` and the `src` of its `img[data-photo]`. Adding `#park`, `#beach` or `#steps` to the URL previews other photos and shows a switcher bar. The plain URL never shows the bar.
+
+Earlier designs without a photo:
 
 | File | Vibe |
 |---|---|

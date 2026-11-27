@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jordan &amp; Cindy · The Wedding Issue</title>
+<meta name="description" content="Jordan & Cindy are getting married. Saturday 24 April 2027, The Coastal Chapel, Little Bay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Narrow:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<style>
+/* Layout: a fashion-magazine cover (masthead, cover lines, barcode), then an inside spread with a tear-off reply card. */
+:root {
+  --paper: #f7f5f2;
+  --ink: #161616;
+  --jacaranda: #8b6ccf;
+  --gerbera: #e0306f;
+  --sandstone: #d8b47a;
+  --muted: #6a6560;
+  --mast: 'Abril Fatface', 'Didot', Georgia, serif;
+  --cond: 'Archivo Narrow', 'Arial Narrow', Arial, sans-serif;
+  --body: 'Newsreader', Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.6 var(--body); }
+.wrap {
+  max-width: 40rem; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--ink); text-decoration-color: var(--gerbera); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--gerbera); outline-offset: 3px; }
+.kicker { font: 700 0.8rem/1.2 var(--cond); letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* Cover */
+.cover { position: relative; max-width: 40rem; margin: 0 auto; aspect-ratio: 4 / 5.2; max-height: 92vh; overflow: hidden; color: #fff; background: var(--ink); }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); }
+.cover > :not(img) { position: absolute; z-index: 2; }
+.masthead { top: calc(0.75rem + env(safe-area-inset-top, 0px)); left: 4%; width: 92%; }
+.masthead svg { width: 100%; height: auto; display: block; overflow: visible; }
+.masthead text { font-family: var(--mast); fill: #fff; }
+.issue { display: flex; justify-content: space-between; gap: 0.5rem; border-top: 1px solid rgba(255,255,255,0.7); padding-top: 0.35rem; margin-top: 0.2rem; font-size: 0.68rem; }
+.lines { left: 4%; bottom: 4%; width: 64%; display: grid; gap: 0.55rem; justify-items: start; }
+.pill { background: var(--gerbera); color: #fff; padding: 0.3rem 0.6rem; }
+.big { font: 400 clamp(2.6rem, 13vw, 4.5rem)/0.9 var(--mast); margin: 0; letter-spacing: -0.01em; }
+.line { font: 500 clamp(0.95rem, 3.6vw, 1.15rem)/1.25 var(--cond); margin: 0; text-transform: uppercase; letter-spacing: 0.02em; }
+.line em { font-style: normal; color: var(--sandstone); }
+.barcode { right: 4%; bottom: 4%; background: #fff; color: var(--ink); padding: 0.4rem 0.45rem 0.3rem; display: grid; gap: 0.2rem; justify-items: center; }
+.barcode .bars { width: 4.6rem; height: 2.2rem;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 3px, var(--ink) 3px 4px, transparent 4px 7px, var(--ink) 7px 10px, transparent 10px 11px, var(--ink) 11px 12px, transparent 12px 15px); }
+.barcode span { font: 500 0.6rem/1 var(--cond); letter-spacing: 0.12em; }
+
+/* Inside */
+.inside { padding-block: 2.5rem 1rem; }
+.contents { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem; }
+.inside h2 { font: 400 clamp(2.4rem, 10vw, 3.5rem)/1 var(--mast); margin: 1.5rem 0 1rem; text-wrap: balance; }
+.inside h2 span { color: var(--jacaranda); }
+.standfirst { font: italic 400 1.3rem/1.45 var(--body); margin: 0 0 1.5rem; max-width: 34ch; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; border-top: 1px solid #d8d2ca; padding-top: 1.25rem; }
+.cols > * { min-width: 0; }
+@media (max-width: 28rem) { .cols { grid-template-columns: 1fr; gap: 1.25rem; } }
+.cols h3 { margin: 0 0 0.4rem; color: var(--gerbera); }
+.cols p { margin: 0; }
+.cols .v { font: 400 1.5rem/1.2 var(--mast); margin-bottom: 0.25rem; }
+.cols a { display: inline-block; margin-top: 0.6rem; font: 700 0.9rem var(--cond); letter-spacing: 0.08em; text-transform: uppercase; }
+.count { margin: 1.75rem 0 0; font: 700 0.9rem var(--cond); letter-spacing: 0.1em; text-transform: uppercase; color: var(--jacaranda); }
+
+/* Tear-off reply card */
+.card { margin-block: 2.5rem 3rem; position: relative; border: 2px dashed var(--ink); padding: clamp(1.4rem, 5vw, 2rem); background: #fff; }
+.card .scissors { position: absolute; top: -0.85rem; left: 1.25rem; background: var(--paper); padding: 0 0.4rem; font: 700 0.8rem/1.6 var(--cond); letter-spacing: 0.12em; text-transform: uppercase; }
+.card h2 { font: 400 2rem/1.05 var(--mast); margin: 0.25rem 0 0.35rem; }
+.card .by { margin: 0 0 1.5rem; color: var(--muted); }
+form { display: grid; gap: 1.15rem; }
+label, legend { display: block; margin-bottom: 0.35rem; font: 700 0.8rem/1.3 var(--cond); letter-spacing: 0.12em; text-transform: uppercase; }
+.hint { color: var(--muted); font-weight: 500; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+  border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 0.6rem 0.4rem;
+}
+textarea { min-height: 5rem; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--gerbera); background: #fff; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.choice { margin: 0; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span { display: flex; gap: 0.6rem; align-items: center; padding: 0.75rem 0.7rem; border: 2px solid var(--ink); cursor: pointer; font: 700 0.92rem/1.2 var(--cond); letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.choice span::before { content: ""; width: 1rem; height: 1rem; border: 2px solid currentColor; flex: none; }
+.choice input:checked + span { background: var(--ink); color: #fff; }
+.choice input:checked + span::before { background: var(--gerbera); border-color: var(--gerbera); }
+.choice input:focus-visible + span { outline: 2px solid var(--gerbera); outline-offset: 2px; }
+.reveal { display: grid; gap: 1.15rem; }
+button { font: 700 1rem/1 var(--cond); letter-spacing: 0.14em; text-transform: uppercase; background: var(--gerbera); color: #fff; border: 0; padding: 1.05rem 1.6rem; cursor: pointer; justify-self: start; }
+button:hover { background: var(--ink); }
+button:disabled { opacity: 0.6; cursor: default; }
+.status { margin: 0; color: var(--muted); min-height: 1.5em; }
+.trap { position: absolute; left: -9999px; }
+.thanks p { font: 400 1.6rem/1.25 var(--mast); margin: 0 0 1rem; text-wrap: balance; }
+.thanks .demo { font: italic 400 0.95rem/1.4 var(--body); color: var(--muted); }
+.linkish { background: none; color: var(--ink); padding: 0; text-decoration: underline; text-decoration-color: var(--gerbera); letter-spacing: 0.08em; }
+.linkish:hover { background: none; }
+footer { padding-block: 0 4.5rem; display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+</style>
+</head>
+<body data-photo="steps">
+<header class="cover">
+  <img data-photo src="photos/steps.jpg" alt="Jordan and Cindy in sunglasses on sandstone steps scattered with jacaranda petals">
+  <div class="masthead">
+    <svg viewBox="0 0 1000 150" role="img" aria-label="Jordan and Cindy"><text x="0" y="128" font-size="150" textLength="1000" lengthAdjust="spacingAndGlyphs">JORDAN&amp;CINDY</text></svg>
+    <div class="issue kicker"><span>Vol. 1</span><span>The Wedding Issue</span><span>April 2027</span></div>
+  </div>
+  <div class="lines">
+    <span class="pill kicker">Exclusive</span>
+    <p class="big">24.04.27</p>
+    <p class="line">The couple say “I do” at 2 pm, <em>The Coastal Chapel, Little Bay</em></p>
+    <p class="line">You’re on the guest list. RSVP inside</p>
+  </div>
+  <div class="barcode" aria-hidden="true"><div class="bars"></div><span>LITTLE BAY</span></div>
+</header>
+
+<div class="wrap">
+  <main class="inside">
+    <div class="contents kicker"><span>Inside</span><span data-countdown></span></div>
+    <h2>Jordan &amp; Cindy are <span>getting married</span></h2>
+    <p class="standfirst">Sunglasses, sparklers, long walks in the park, and now they’re making it official. And they want you there.</p>
+    <div class="cols">
+      <div>
+        <h3 class="kicker">When</h3>
+        <p class="v">Saturday 24 April 2027</p>
+        <p>Ceremony at 2:00 pm</p>
+        <a data-calendar href="#" target="_blank" rel="noopener">Add to calendar ↗</a>
+      </div>
+      <div>
+        <h3 class="kicker">Where</h3>
+        <p class="v">The Coastal Chapel</p>
+        <p>Little Bay</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Coastal+Chapel+Little+Bay" target="_blank" rel="noopener">Open in Maps ↗</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <span class="scissors" aria-hidden="true">✂ Reply card</span>
+      <h2>Are you in?</h2>
+      <p class="by">Return by 1 March 2027. No stamp needed.</p>
+      <form data-rsvp novalidate>
+        <input type="hidden" name="design" value="cover">
+        <div class="trap" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div><label for="guest_name">Name(s)</label><input id="guest_name" name="guest_name" type="text" autocomplete="name" required></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <fieldset>
+          <legend>Attending</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="attending" value="yes" id="att-yes" required><span>Count me in</span></label>
+            <label class="choice"><input type="radio" name="attending" value="no" id="att-no"><span>Can’t make it</span></label>
+          </div>
+        </fieldset>
+        <div class="reveal" data-if-attending hidden>
+          <div><label for="guests">Number attending, incl. you</label>
+            <select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          <div><label for="dietary">Dietary needs <span class="hint">(optional)</span></label><input id="dietary" name="dietary" type="text"></div>
+        </div>
+        <div><label for="message">Note to the couple <span class="hint">(optional)</span></label><textarea id="message" name="message"></textarea></div>
+        <button type="submit">Send reply</button>
+        <p class="status" data-status role="status"></p>
+      </form>
+      <div class="thanks" data-thanks hidden>
+        <p data-thanks-msg></p>
+        <p class="demo" data-demo>Preview mode: this reply was not saved.</p>
+        <button type="button" class="linkish" data-again>Send another reply</button>
+      </div>
+    </section>
+  </main>
+  <footer class="kicker"><span>J &amp; C</span><span>Little Bay edition</span></footer>
+</div>
+<script src="photos.js"></script>
+<script src="wedding.js"></script>
+</body>
+</html>
