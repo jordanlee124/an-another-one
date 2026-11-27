@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jordan &amp; Lena · Once Upon a Time</title>
+<meta name="description" content="Jordan & Lena are getting married. Saturday 24 April 2027, The Coastal Chapel, Little Bay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500&family=IM+Fell+English:ital@0;1&display=swap">
+<style>
+/* Layout: a storybook page. Watercolour sky, the photo in a vine-wrapped arch, a story told in short chapters, a sealed reply letter. */
+:root {
+  --paper: #fdf8f0;
+  --ink: #3b2f4a;
+  --muted: #76687e;
+  --rose: #e3a0ae;
+  --leaf: #6c9668;
+  --sky: #b7d3ea;
+  --gold: #c39a45;
+  --title: 'Cinzel Decorative', 'Trajan Pro', Georgia, serif;
+  --caps: 'Cinzel', Georgia, serif;
+  --story: 'IM Fell English', 'Garamond', Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font: 400 1.2rem/1.6 var(--story);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 70% 38% at 18% 0%, rgba(183,211,234,0.75), transparent 70%),
+    radial-gradient(ellipse 55% 30% at 92% 6%, rgba(227,160,174,0.45), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(108,150,104,0.18), transparent 70%);
+  background-repeat: no-repeat;
+}
+.wrap {
+  max-width: 34rem; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 4px; }
+a:hover { color: var(--leaf); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.caps { font: 500 0.78rem/1.3 var(--caps); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+
+/* Opening */
+.hero { text-align: center; padding-block: 2.5rem 0; }
+.arch-wrap { position: relative; width: min(100% - 40px, 24rem); margin: 2rem auto 0; }
+.arch {
+  position: relative; aspect-ratio: 3 / 4; border-radius: 999px 999px 0.4rem 0.4rem; overflow: hidden;
+  box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--gold), 0 18px 40px -20px rgba(59,47,74,0.5);
+}
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
+#vines { position: absolute; pointer-events: none; }
+h1 { margin: 2.25rem 0 0; font: 700 clamp(2.6rem, 12vw, 4.2rem)/1.05 var(--title); letter-spacing: 0.01em; text-wrap: balance; }
+h1 .amp { display: block; font: italic 400 0.55em/1.2 var(--story); color: var(--rose); margin: 0.1em 0; }
+.subtitle { font: italic 400 1.3rem/1.4 var(--story); margin: 0.75rem 0 0; color: var(--muted); }
+
+.flourish { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin: 2.5rem auto; color: var(--gold); }
+.flourish::before, .flourish::after { content: ""; height: 1px; width: 4.5rem; background: linear-gradient(90deg, transparent, var(--gold)); }
+.flourish::after { transform: scaleX(-1); }
+.flourish svg { width: 1.6rem; height: 1.6rem; }
+
+/* Chapters */
+.chapter { margin-block: 0 0.5rem; }
+.chapter h2 { margin: 0 0 1rem; text-align: center; }
+.chapter h2 .caps { display: block; color: var(--gold); }
+.chapter h2 .name { display: block; font: italic 400 1.75rem/1.25 var(--story); color: var(--ink); letter-spacing: 0; text-transform: none; margin-top: 0.25rem; }
+.story { margin: 0 auto; max-width: 30rem; }
+.story::first-letter {
+  float: left; font: 700 4.1rem/0.8 var(--title); color: var(--gold);
+  margin: 0.3rem 0.5rem 0 0; text-shadow: 3px 3px 0 rgba(227,160,174,0.55);
+}
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center; }
+.facts > * { min-width: 0; }
+@media (max-width: 26rem) { .facts { grid-template-columns: 1fr; } }
+.fact { padding: 1.25rem 1rem; border-radius: 1rem; background: rgba(255,255,255,0.65); border: 1px solid rgba(195,154,69,0.35); }
+.fact .v { font: 400 1.5rem/1.25 var(--story); margin: 0.4rem 0 0.2rem; }
+.fact p { margin: 0; }
+.fact a { display: inline-block; margin-top: 0.6rem; font-style: italic; }
+.long-date { text-align: center; font-style: italic; color: var(--muted); margin: 1.25rem auto 0; max-width: 28ch; text-wrap: balance; }
+.count { text-align: center; margin: 1rem 0 0; color: var(--leaf); font-style: italic; }
+
+/* Reply letter */
+.letter { position: relative; margin-top: 3.25rem; background: #fff; border-radius: 0.5rem; padding: 3rem clamp(1.25rem, 6vw, 2.25rem) 2rem;
+  box-shadow: 0 1px 2px rgba(59,47,74,0.08), 0 20px 40px -24px rgba(59,47,74,0.45); }
+.letter::before { content: ""; position: absolute; inset: 0.55rem; border: 1px solid rgba(195,154,69,0.4); border-radius: 0.3rem; pointer-events: none; }
+.seal {
+  position: absolute; top: -1.9rem; left: 50%; transform: translateX(-50%) rotate(-8deg);
+  width: 3.8rem; height: 3.8rem; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #d77b8e, #a8475e 70%);
+  box-shadow: 0 0 0 3px rgba(168,71,94,0.25), 0 4px 10px rgba(59,47,74,0.3);
+  color: #fbe6ea; font: 700 0.95rem/1 var(--title);
+}
+.letter h2 { text-align: center; font: 700 1.6rem/1.2 var(--title); margin: 0; }
+.letter .by { text-align: center; font-style: italic; color: var(--muted); margin: 0.4rem 0 1.75rem; }
+form { position: relative; display: grid; gap: 1.2rem; }
+label, legend { display: block; margin-bottom: 0.3rem; font: 500 0.78rem/1.3 var(--caps); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.hint { text-transform: none; letter-spacing: 0; font: italic 400 0.95rem var(--story); }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid #e4d6bd; border-radius: 0.6rem; padding: 0.7rem 0.85rem;
+}
+textarea { min-height: 5.5rem; resize: vertical; }
+select { font-family: Georgia, 'Times New Roman', serif; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span { display: block; text-align: center; padding: 0.8rem 0.5rem; border-radius: 999px; border: 1px solid #e4d6bd; background: var(--paper); cursor: pointer; font-style: italic; }
+.choice input:checked + span { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.choice input[value="no"]:checked + span { background: var(--muted); border-color: var(--muted); }
+.choice input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.reveal { display: grid; gap: 1.2rem; }
+button { font: 500 0.95rem/1 var(--caps); letter-spacing: 0.16em; text-transform: uppercase; background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; padding: 1.05rem 1.75rem; cursor: pointer; justify-self: center; }
+button:hover { background: #52426a; }
+button:disabled { opacity: 0.6; cursor: default; }
+.status { margin: 0; text-align: center; font-style: italic; color: var(--muted); min-height: 1.5em; }
+.trap { position: absolute; left: -9999px; }
+.thanks { position: relative; text-align: center; }
+.thanks p { font: italic 400 1.45rem/1.4 var(--story); margin: 0 0 1rem; text-wrap: balance; }
+.thanks .demo { font-size: 0.95rem; color: var(--muted); }
+.linkish { background: none; color: var(--ink); padding: 0; text-transform: none; letter-spacing: 0; font: italic 400 1rem var(--story); text-decoration: underline; text-decoration-color: var(--gold); }
+.linkish:hover { background: none; }
+
+.ending { text-align: center; padding-block: 3rem 4rem; }
+.ending p { margin: 0; font: italic 400 1.45rem/1.4 var(--story); }
+.ending .end { display: block; margin-top: 1rem; font: 400 1rem/1 var(--title); letter-spacing: 0.2em; color: var(--gold); }
+
+#petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+</style>
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="hero">
+    <p class="caps">A storybook wedding</p>
+    <div class="arch-wrap">
+      <canvas id="vines" aria-hidden="true"></canvas>
+      <div class="arch"><img src="photos/park.jpg" alt="Jordan and Lena walking hand in hand under the trees"></div>
+    </div>
+    <h1>Jordan <span class="amp">&amp;</span> Lena</h1>
+    <p class="subtitle">and their happily ever after</p>
+  </header>
+
+  <main>
+    <div class="flourish" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></div>
+
+    <section class="chapter">
+      <h2><span class="caps">Chapter one</span><span class="name">The invitation</span></h2>
+      <p class="story">Once upon a time, two people found each other and decided to write the rest of their story together. This spring they’re getting married, and every good story needs the people they love in it. That means you.</p>
+    </section>
+
+    <div class="flourish" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></div>
+
+    <section class="chapter">
+      <h2><span class="caps">Chapter two</span><span class="name">When &amp; where</span></h2>
+      <div class="facts">
+        <div class="fact">
+          <span class="caps">When</span>
+          <p class="v">Saturday<br>24 April 2027</p>
+          <p>Ceremony at 2:00 pm</p>
+          <a data-calendar href="#" target="_blank" rel="noopener">Add to calendar</a>
+        </div>
+        <div class="fact">
+          <span class="caps">Where</span>
+          <p class="v">The Coastal<br>Chapel</p>
+          <p>Little Bay</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Coastal+Chapel+Little+Bay" target="_blank" rel="noopener">Find the way</a>
+        </div>
+      </div>
+      <p class="long-date">On the twenty-fourth day of April, at two o’clock in the afternoon, by the sea.</p>
+      <p class="count" data-countdown></p>
+    </section>
+
+    <section class="letter" aria-labelledby="reply-title">
+      <div class="seal" aria-hidden="true">J&amp;L</div>
+      <h2 id="reply-title">Chapter three</h2>
+      <p class="by">Will you join our story? Kindly reply by the first of March, 2027.</p>
+      <form data-rsvp novalidate>
+        <input type="hidden" name="design" value="fairytale">
+        <div class="trap" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div><label for="guest_name">Your name(s)</label><input id="guest_name" name="guest_name" type="text" autocomplete="name" required></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <fieldset>
+          <legend>Will you be there?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="attending" value="yes" id="att-yes" required><span>Joyfully, yes</span></label>
+            <label class="choice"><input type="radio" name="attending" value="no" id="att-no"><span>Sadly, no</span></label>
+          </div>
+        </fieldset>
+        <div class="reveal" data-if-attending hidden>
+          <div><label for="guests">Number attending, including you</label>
+            <select id="guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          <div><label for="dietary">Dietary needs <span class="hint">(optional)</span></label><input id="dietary" name="dietary" type="text"></div>
+        </div>
+        <div><label for="message">A wish for the couple <span class="hint">(optional)</span></label><textarea id="message" name="message"></textarea></div>
+        <button type="submit">Send reply</button>
+        <p class="status" data-status role="status"></p>
+      </form>
+      <div class="thanks" data-thanks hidden>
+        <p data-thanks-msg></p>
+        <p class="demo" data-demo>Preview mode: this reply was not saved.</p>
+        <button type="button" class="linkish" data-again>Send another reply</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ending">
+    <p>…and they lived happily ever after.</p>
+    <span class="end">The End</span>
+  </footer>
+</div>
+
+<script src="wedding.js"></script>
+<script>
+/* Vines, leaves and small flowers growing around the arch (seeded, so the same every time). */
+(function () {
+  var wrap = document.querySelector('.arch-wrap'), arch = wrap.querySelector('.arch');
+  var c = document.getElementById('vines'), ctx = c.getContext('2d');
+  var M = 30;
+  function draw() {
+    var W = arch.clientWidth, H = arch.clientHeight, dpr = window.devicePixelRatio || 1;
+    c.style.left = c.style.top = -M + 'px';
+    c.style.width = (W + 2 * M) + 'px'; c.style.height = (H + 2 * M) + 'px';
+    c.width = (W + 2 * M) * dpr; c.height = (H + 2 * M) * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+    // Outline just outside the arch: up the left side, over the top, down the right.
+    var off = 11, r = W / 2, cx = M + r, cy = M + r, pts = [], y, a;
+    for (y = M + H; y > cy; y -= 4) pts.push([M - off, y, -1, 0]);
+    for (a = Math.PI; a <= 2 * Math.PI; a += 4 / (r + off)) pts.push([cx + Math.cos(a) * (r + off), cy + Math.sin(a) * (r + off), Math.cos(a), Math.sin(a)]);
+    for (y = cy; y <= M + H; y += 4) pts.push([M + W + off, y, 1, 0]);
+    var path = pts.map(function (p, i) { var w = Math.sin(i * 0.13) * 4; return [p[0] + p[2] * w, p[1] + p[3] * w, p[2], p[3]]; });
+
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#5b7f58'; ctx.lineWidth = 1.6; ctx.beginPath();
+    path.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke();
+
+    var greens = ['#6c9668', '#8db27f', '#557d56', '#a4c294'];
+    for (var i = 3; i < path.length - 3; i += 5) {
+      var p = path[i], q = path[i + 1], ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
+      var side = (i / 5) % 2 < 1 ? 1 : -1, len = 6 + rnd() * 5;
+      ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(ang + side * (0.7 + rnd() * 0.5));
+      ctx.fillStyle = greens[Math.floor(rnd() * greens.length)];
+      ctx.beginPath(); ctx.ellipse(len, 0, len, len * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function flower(x, y, s, color) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rnd() * Math.PI);
+      ctx.fillStyle = color;
+      for (var k = 0; k < 5; k++) { ctx.rotate(Math.PI * 2 / 5); ctx.beginPath(); ctx.ellipse(s * 0.75, 0, s * 0.7, s * 0.5, 0, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = '#e8c56d'; ctx.beginPath(); ctx.arc(0, 0, s * 0.38, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    var spots = [0.03, 0.1, 0.24, 0.38, 0.47, 0.5, 0.53, 0.62, 0.76, 0.9, 0.97];
+    spots.forEach(function (f, n) {
+      var p = path[Math.floor(f * (path.length - 1))];
+      flower(p[0] + (rnd() - 0.5) * 6, p[1] + (rnd() - 0.5) * 6, 4 + rnd() * 3, n % 3 ? '#efb7c2' : '#f7dce2');
+    });
+    ctx.fillStyle = 'rgba(195,154,69,0.85)';
+    for (var d = 0; d < 26; d++) {
+      var p2 = path[Math.floor(rnd() * path.length)], dist = 8 + rnd() * 14;
+      ctx.beginPath(); ctx.arc(p2[0] + p2[2] * dist, p2[1] + p2[3] * dist, 0.8 + rnd() * 1.4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  draw(); addEventListener('resize', draw);
+})();
+
+/* A few petals drifting down the page. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('petals'), ctx = c.getContext('2d'), w, h, ps = [];
+  function size() { var r = window.devicePixelRatio || 1; w = innerWidth; h = innerHeight; c.width = w * r; c.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+  function reset(p, top) { p.x = Math.random() * w; p.y = top ? -20 : Math.random() * h; p.s = 4 + Math.random() * 4; p.vy = 0.3 + Math.random() * 0.4; p.ph = Math.random() * 6; p.rot = Math.random() * 6; return p; }
+  size(); addEventListener('resize', size);
+  for (var i = 0; i < 12; i++) ps.push(reset({}, false));
+  (function frame() {
+    ctx.clearRect(0, 0, w, h);
+    ps.forEach(function (p) {
+      p.y += p.vy; p.ph += 0.012; p.rot += 0.01; p.x += Math.sin(p.ph) * 0.4;
+      if (p.y > h + 20) reset(p, true);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot + Math.sin(p.ph) * 0.6);
+      ctx.fillStyle = 'rgba(227,160,174,0.55)';
+      ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>

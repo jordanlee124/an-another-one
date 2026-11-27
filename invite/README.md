@@ -6,6 +6,7 @@ Photo-led designs (photos in `photos/`; `photos.js` picks one):
 
 | File | Vibe | Default photo |
 |---|---|---|
+| `fairytale.html` | Once Upon a Time: storybook take on the garden arch, vines, petals, chapters, sealed reply letter | park (fixed) |
 | `garden.html` | Garden Arch: photo in a chapel-window arch, sage and petal pink | park |
 | `sparkler.html` | Sparkler: blue-hour night, gold drifting sparks | beach |
 | `cover.html` | The Wedding Issue: magazine cover plus tear-off reply card | steps |
