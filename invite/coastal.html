@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jordan &amp; Cindy · Sea Glass</title>
+<meta name="description" content="Jordan & Cindy are getting married. Saturday 24 April 2027, The Coastal Chapel, Little Bay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: a deep-water hero that breaks into waves, then sand-coloured shore sections below. */
+:root {
+  --deep: #17414c;
+  --sea: #2b6a73;
+  --glass: #9cc7bd;
+  --foam: #f1f6f3;
+  --sand: #e8dcc8;
+  --ink: #15303a;
+  --muted: #4f6a70;
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --body: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--foam); color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--body);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.wrap {
+  max-width: 44rem; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--sea); }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
+
+/* Hero */
+.hero {
+  position: relative; background: var(--deep); color: var(--foam);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+  padding-bottom: 7rem; overflow: hidden; text-align: center;
+}
+.hero canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: 9rem; display: block; }
+.eyebrow {
+  font: 600 0.75rem/1 var(--body); letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--glass); margin: 0 0 1.5rem;
+}
+h1 {
+  font: 300 clamp(3.2rem, 14vw, 6.5rem)/0.95 var(--display); font-style: italic;
+  margin: 0; letter-spacing: -0.01em; text-wrap: balance;
+}
+h1 .amp { display: block; font-size: 0.45em; color: var(--glass); margin: 0.35em 0 0.25em; font-style: normal; }
+.hero .date {
+  margin: 2rem 0 0; font: 400 1.125rem/1.4 var(--body); letter-spacing: 0.04em;
+}
+.hero .count { margin: 0.5rem 0 0; color: var(--glass); font-size: 0.95rem; }
+
+/* Details */
+.details { padding-block: 3.5rem 1rem; }
+.lede {
+  font: 300 clamp(1.35rem, 4.5vw, 1.75rem)/1.4 var(--display); text-align: center;
+  margin: 0 auto 3rem; max-width: 30ch; text-wrap: balance;
+}
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.fact { background: var(--sand); border-radius: 1.25rem 1.25rem 1.25rem 0.25rem; padding: 1.5rem; }
+.fact h2 {
+  font: 600 0.75rem/1 var(--body); letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 0.75rem;
+}
+.fact p { margin: 0; }
+.fact .big { font: 500 1.5rem/1.25 var(--display); margin-bottom: 0.25rem; }
+.fact a { display: inline-block; margin-top: 0.75rem; font-weight: 600; }
+
+/* RSVP */
+.rsvp { padding-block: 3rem 4rem; }
+.rsvp-card { background: #fff; border: 1px solid #d6e4df; border-radius: 1.5rem; padding: clamp(1.5rem, 5vw, 2.5rem); }
+.rsvp h2 { font: 400 2.25rem/1.1 var(--display); font-style: italic; margin: 0 0 0.4rem; }
+.rsvp .by { margin: 0 0 1.75rem; color: var(--muted); }
+form { display: grid; gap: 1.25rem; }
+label, legend { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
+.hint { font-weight: 400; color: var(--muted); }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--foam);
+  border: 1px solid #c3d7d1; border-radius: 0.75rem; padding: 0.8rem 0.9rem;
+}
+textarea { min-height: 6rem; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--sea); outline-offset: 1px; border-color: var(--sea); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span {
+  display: block; text-align: center; padding: 0.9rem 0.5rem; border-radius: 0.75rem;
+  border: 1px solid #c3d7d1; background: var(--foam); cursor: pointer; font-weight: 500;
+}
+.choice input:checked + span { background: var(--deep); color: var(--foam); border-color: var(--deep); }
+.choice input:focus-visible + span { outline: 2px solid var(--sea); outline-offset: 2px; }
+.reveal { display: grid; gap: 1.25rem; }
+button {
+  font: 600 1rem/1 var(--body); background: var(--sea); color: #fff; border: 0;
+  border-radius: 999px; padding: 1.05rem 1.5rem; cursor: pointer; justify-self: start;
+}
+button:hover { background: var(--deep); }
+button:disabled { opacity: 0.6; cursor: default; }
+.status { margin: 0; color: var(--muted); min-height: 1.5em; }
+.trap { position: absolute; left: -9999px; }
+.thanks { text-align: center; padding-block: 1rem; }
+.thanks p { font: 300 1.5rem/1.4 var(--display); margin: 0 0 1rem; text-wrap: balance; }
+.demo { font: 400 0.875rem/1.4 var(--body) !important; color: var(--muted); }
+.linkish { background: none; color: var(--sea); padding: 0; text-decoration: underline; justify-self: center; }
+.linkish:hover { background: none; color: var(--deep); }
+
+footer { text-align: center; padding-block: 0 3rem; color: var(--muted); font: italic 300 1.1rem var(--display); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">You’re invited to the wedding of</p>
+    <h1>Jordan <span class="amp">&amp;</span> Cindy</h1>
+    <p class="date">Saturday 24 April 2027 · 2:00 pm</p>
+    <p class="count" data-countdown></p>
+  </div>
+  <canvas id="waves" aria-hidden="true"></canvas>
+</header>
+
+<main>
+  <section class="details">
+    <div class="wrap">
+      <p class="lede">Come and stand with us by the water as we say our vows.</p>
+      <div class="facts">
+        <div class="fact">
+          <h2>When</h2>
+          <p class="big">Saturday 24 April 2027</p>
+          <p>Ceremony begins at 2:00 pm. Please arrive by 1:40 pm.</p>
+          <a data-calendar href="#" target="_blank" rel="noopener">Add to calendar</a>
+        </div>
+        <div class="fact">
+          <h2>Where</h2>
+          <p class="big">The Coastal Chapel</p>
+          <p>Little Bay</p>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Coastal+Chapel+Little+Bay" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="wrap">
+      <div class="rsvp-card">
+        <h2>Will you join us?</h2>
+        <p class="by">Kindly reply by 1 March 2027.</p>
+
+        <form data-rsvp novalidate>
+          <input type="hidden" name="design" value="coastal">
+          <div class="trap" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div>
+            <label for="guest_name">Your name(s)</label>
+            <input id="guest_name" name="guest_name" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <fieldset>
+            <legend>Can you make it?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="attending" value="yes" id="att-yes" required><span>Joyfully accept</span></label>
+              <label class="choice"><input type="radio" name="attending" value="no" id="att-no"><span>Sadly decline</span></label>
+            </div>
+          </fieldset>
+          <div class="reveal" data-if-attending hidden>
+            <div>
+              <label for="guests">Number attending, including you</label>
+              <select id="guests" name="guests">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              </select>
+            </div>
+            <div>
+              <label for="dietary">Dietary needs <span class="hint">(optional)</span></label>
+              <input id="dietary" name="dietary" type="text">
+            </div>
+          </div>
+          <div>
+            <label for="message">A note for us <span class="hint">(optional)</span></label>
+            <textarea id="message" name="message"></textarea>
+          </div>
+          <button type="submit">Send RSVP</button>
+          <p class="status" data-status role="status"></p>
+        </form>
+
+        <div class="thanks" data-thanks hidden>
+          <p data-thanks-msg></p>
+          <p class="demo" data-demo>Preview mode: this reply was not saved.</p>
+          <button type="button" class="linkish" data-again>Send another reply</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">With love, Jordan &amp; Cindy</div></footer>
+
+<script src="wedding.js"></script>
+<script>
+// Layered swell along the bottom of the hero.
+(function () {
+  var c = document.getElementById('waves'), ctx = c.getContext('2d');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var layers = [
+    { color: 'rgba(156,199,189,0.35)', amp: 14, len: 1.6, speed: 0.00035, base: 0.35 },
+    { color: 'rgba(43,106,115,0.9)',  amp: 10, len: 2.3, speed: -0.0005, base: 0.55 },
+    { color: '#f1f6f3',               amp: 8,  len: 1.2, speed: 0.0004,  base: 0.78 }
+  ];
+  function size() {
+    var r = window.devicePixelRatio || 1;
+    c.width = c.clientWidth * r; c.height = c.clientHeight * r;
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+  }
+  function draw(t) {
+    var w = c.clientWidth, h = c.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    layers.forEach(function (L, i) {
+      ctx.beginPath(); ctx.moveTo(0, h);
+      for (var x = 0; x <= w; x += 6) {
+        var y = h * L.base + Math.sin(x / w * Math.PI * 2 * L.len + t * L.speed + i) * L.amp
+              + Math.sin(x / w * Math.PI * 5 + t * L.speed * 1.7) * L.amp * 0.3;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h); ctx.closePath(); ctx.fillStyle = L.color; ctx.fill();
+    });
+    if (!still) requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize', size); draw(0);
+})();
+</script>
+</body>
+</html>

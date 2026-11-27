@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jordan &amp; Cindy · Letterpress</title>
+<meta name="description" content="Jordan & Cindy are getting married. Saturday 24 April 2027, The Coastal Chapel, Little Bay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+SC:wght@500&family=EB+Garamond:ital@0;1&display=swap">
+<style>
+/* Layout: a formal printed card on a linen-grey table, traditional centred wording, reply card beneath. */
+:root {
+  --table: #e4e6e8;
+  --card: #fdfdfb;
+  --ink: #1d2a45;
+  --gold: #a88444;
+  --rule: #cdb98f;
+  --muted: #5a6478;
+  --display: 'Cormorant Garamond', 'Garamond', Georgia, serif;
+  --caps: 'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
+  --body: 'EB Garamond', Garamond, Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--table); color: var(--ink);
+  font: 400 1.125rem/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: calc(2.5rem + env(safe-area-inset-top, 0px)) 3rem;
+}
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+
+.card {
+  max-width: 34rem; margin: 0 auto; background: var(--card);
+  box-shadow: 0 1px 2px rgba(29,42,69,0.08), 0 18px 40px -18px rgba(29,42,69,0.35);
+  padding: 0.9rem;
+}
+.card + .card { margin-top: 2rem; }
+.frame {
+  border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: -6px;
+  padding: clamp(2rem, 8vw, 3.5rem) clamp(1.25rem, 6vw, 3rem); text-align: center;
+}
+.crest {
+  width: 4.5rem; height: 4.5rem; margin: 0 auto 1.75rem; border: 1px solid var(--gold); border-radius: 50%;
+  display: grid; place-items: center; font: 400 1.6rem/1 var(--display); font-style: italic; color: var(--gold);
+}
+.small-caps { font: 500 0.95rem/1.6 var(--caps); letter-spacing: 0.14em; margin: 0; }
+h1 { margin: 1.25rem 0; font: 400 clamp(2.8rem, 12vw, 4.25rem)/1 var(--display); letter-spacing: 0.01em; }
+h1 em { display: block; font-size: 0.5em; color: var(--gold); margin: 0.2em 0; }
+.wording { font-style: italic; max-width: 26ch; margin: 0 auto; text-wrap: balance; }
+.divider { width: 5rem; height: 1px; background: var(--rule); margin: 2rem auto; border: 0; }
+.when { font: 500 1.35rem/1.4 var(--display); margin: 0; text-wrap: balance; }
+.where { margin: 0.25rem 0 0; }
+.links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; font-size: 1rem; }
+.count { margin: 1.75rem 0 0; color: var(--muted); font-style: italic; font-size: 1rem; }
+
+/* Reply card */
+.reply .frame { text-align: left; }
+.reply h2 { text-align: center; font: 500 1.1rem/1.4 var(--caps); letter-spacing: 0.16em; margin: 0; }
+.reply .by { text-align: center; font-style: italic; color: var(--muted); margin: 0.25rem 0 2rem; }
+form { display: grid; gap: 1.4rem; }
+label, legend { display: block; font: 500 0.95rem/1.4 var(--caps); letter-spacing: 0.1em; margin-bottom: 0.35rem; color: var(--muted); }
+.hint { text-transform: none; letter-spacing: 0; font-family: var(--body); font-style: italic; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0.4rem 0.1rem;
+}
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%); background-position: calc(100% - 12px) 55%, calc(100% - 7px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+textarea { min-height: 5rem; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choices { display: grid; gap: 0.6rem; }
+.choice { display: flex; align-items: center; gap: 0.75rem; font: italic 400 1.15rem/1.3 var(--body); letter-spacing: 0; color: var(--ink); cursor: pointer; margin: 0; }
+.choice input { appearance: none; width: 1.1rem; height: 1.1rem; border: 1px solid var(--ink); border-radius: 50%; margin: 0; flex: none; display: grid; place-items: center; }
+.choice input:checked::after { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--gold); }
+.reveal { display: grid; gap: 1.4rem; }
+button {
+  font: 500 1rem/1 var(--caps); letter-spacing: 0.16em; background: var(--ink); color: var(--card);
+  border: 0; padding: 1rem 2rem; cursor: pointer; justify-self: center;
+}
+button:hover { background: #2b3c60; }
+button:disabled { opacity: 0.6; cursor: default; }
+.status { margin: 0; text-align: center; font-style: italic; color: var(--muted); min-height: 1.5em; }
+.trap { position: absolute; left: -9999px; }
+.thanks { text-align: center; }
+.thanks p { font: italic 400 1.4rem/1.4 var(--display); margin: 0 0 1rem; text-wrap: balance; }
+.thanks .demo { font: italic 400 0.95rem/1.4 var(--body); color: var(--muted); }
+.linkish { background: none; color: var(--ink); padding: 0; text-decoration: underline; text-decoration-color: var(--gold); }
+.linkish:hover { background: none; }
+</style>
+</head>
+<body>
+
+<main>
+  <article class="card">
+    <div class="frame">
+      <div class="crest" aria-hidden="true">J&amp;C</div>
+      <p class="small-caps">Together with their families</p>
+      <h1>Jordan <em>and</em> Cindy</h1>
+      <p class="wording">request the pleasure of your company at the celebration of their marriage</p>
+      <hr class="divider">
+      <p class="when">Saturday, the twenty-fourth of April<br>two thousand and twenty-seven</p>
+      <p class="where">at two o’clock in the afternoon</p>
+      <hr class="divider">
+      <p class="small-caps">The Coastal Chapel</p>
+      <p class="where">Little Bay</p>
+      <div class="links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Coastal+Chapel+Little+Bay" target="_blank" rel="noopener">View map</a>
+        <a data-calendar href="#" target="_blank" rel="noopener">Add to calendar</a>
+        <a href="#rsvp">Reply</a>
+      </div>
+      <p class="count" data-countdown></p>
+    </div>
+  </article>
+
+  <section class="card reply" id="rsvp">
+    <div class="frame">
+      <h2>The favour of a reply</h2>
+      <p class="by">is requested by the first of March</p>
+
+      <form data-rsvp novalidate>
+        <input type="hidden" name="design" value="classic">
+        <div class="trap" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div>
+          <label for="guest_name">Name(s)</label>
+          <input id="guest_name" name="guest_name" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <fieldset>
+          <legend>Response</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="attending" value="yes" id="att-yes" required>Accepts with pleasure</label>
+            <label class="choice"><input type="radio" name="attending" value="no" id="att-no">Declines with regret</label>
+          </div>
+        </fieldset>
+        <div class="reveal" data-if-attending hidden>
+          <div>
+            <label for="guests">Number attending</label>
+            <select id="guests" name="guests">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            </select>
+          </div>
+          <div>
+            <label for="dietary">Dietary requirements <span class="hint">(optional)</span></label>
+            <input id="dietary" name="dietary" type="text">
+          </div>
+        </div>
+        <div>
+          <label for="message">Message <span class="hint">(optional)</span></label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+        <button type="submit">Send reply</button>
+        <p class="status" data-status role="status"></p>
+      </form>
+
+      <div class="thanks" data-thanks hidden>
+        <p data-thanks-msg></p>
+        <p class="demo" data-demo>Preview mode: this reply was not saved.</p>
+        <button type="button" class="linkish" data-again>Send another reply</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="wedding.js"></script>
+</body>
+</html>

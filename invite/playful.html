@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jordan &amp; Cindy · Party Time</title>
+<meta name="description" content="Jordan & Cindy are getting married. Saturday 24 April 2027, The Coastal Chapel, Little Bay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: a bright sticker sheet. Chunky type, tilted tags, hard offset shadows, confetti when someone says yes. */
+:root {
+  --sky: #d9eefc;
+  --ink: #1e1b4b;
+  --tomato: #f0532f;
+  --sun: #ffd23f;
+  --mint: #6fd6b3;
+  --white: #ffffff;
+  --display: 'Bricolage Grotesque', 'Arial Black', Arial, sans-serif;
+  --body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--sky); color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--body);
+  padding-top: env(safe-area-inset-top, 0px);
+  background-image: radial-gradient(rgba(30,27,75,0.09) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+  overflow-x: hidden;
+}
+.wrap {
+  max-width: 46rem; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
+.block { background: var(--white); border: 3px solid var(--ink); border-radius: 1.25rem; box-shadow: 6px 6px 0 var(--ink); }
+
+.hero { padding-block: 3rem 2rem; text-align: center; position: relative; }
+.tag {
+  display: inline-block; background: var(--sun); border: 3px solid var(--ink); border-radius: 999px;
+  padding: 0.4rem 1.1rem; font: 700 0.9rem/1.2 var(--body); letter-spacing: 0.06em; text-transform: uppercase;
+  transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--ink);
+}
+h1 {
+  font: 800 clamp(3.6rem, 17vw, 8rem)/0.88 var(--display); letter-spacing: -0.04em; margin: 1.5rem 0 0;
+  color: var(--tomato); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--ink);
+}
+h1 span { display: block; }
+h1 .and { color: var(--mint); font-size: 0.5em; margin: 0.12em 0; }
+.hero .sub { font: 500 clamp(1.25rem, 4vw, 1.6rem)/1.3 var(--display); margin: 1.75rem auto 0; max-width: 22ch; text-wrap: balance; }
+
+.stickers { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem; margin-block: 1.5rem 2.5rem; }
+.sticker { padding: 1.4rem; }
+.sticker:nth-child(1) { transform: rotate(-1.5deg); background: var(--sun); }
+.sticker:nth-child(2) { transform: rotate(1.2deg); background: var(--mint); }
+.sticker:nth-child(3) { transform: rotate(-0.8deg); background: var(--white); }
+.sticker h2 { font: 700 0.8rem/1 var(--body); text-transform: uppercase; letter-spacing: 0.12em; margin: 0 0 0.6rem; }
+.sticker .big { font: 800 1.6rem/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 0.3rem; }
+.sticker p { margin: 0; }
+.sticker a { display: inline-block; margin-top: 0.7rem; font-weight: 700; }
+.sticker .num { font: 800 3rem/1 var(--display); letter-spacing: -0.04em; }
+
+/* RSVP */
+.rsvp { padding: clamp(1.4rem, 5vw, 2.25rem); margin-bottom: 3rem; }
+.rsvp h2 { font: 800 clamp(2rem, 7vw, 2.75rem)/1 var(--display); letter-spacing: -0.03em; margin: 0 0 0.4rem; }
+.rsvp .by { margin: 0 0 1.5rem; font-weight: 500; }
+form { display: grid; gap: 1.2rem; }
+label, legend { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+.hint { font-weight: 400; }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: var(--sky);
+  border: 3px solid var(--ink); border-radius: 0.75rem; padding: 0.75rem 0.85rem;
+}
+textarea { min-height: 5.5rem; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; background: var(--white); box-shadow: 3px 3px 0 var(--tomato); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span {
+  display: block; text-align: center; padding: 0.95rem 0.5rem; border: 3px solid var(--ink); border-radius: 0.9rem;
+  background: var(--white); cursor: pointer; font: 700 1.05rem/1.2 var(--body); transition: transform 0.12s;
+}
+.choice input:checked + span { background: var(--mint); box-shadow: 3px 3px 0 var(--ink); transform: translate(-2px, -2px); }
+.choice input[value="no"]:checked + span { background: var(--sun); }
+.choice input:focus-visible + span { outline: 3px solid var(--tomato); outline-offset: 2px; }
+.reveal { display: grid; gap: 1.2rem; }
+button {
+  font: 800 1.15rem/1 var(--display); background: var(--tomato); color: var(--white); border: 3px solid var(--ink);
+  border-radius: 999px; padding: 1rem 1.75rem; cursor: pointer; justify-self: start; box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+button:disabled { opacity: 0.6; cursor: default; }
+.status { margin: 0; min-height: 1.5em; font-weight: 500; }
+.trap { position: absolute; left: -9999px; }
+.thanks { text-align: center; padding-block: 1rem; }
+.thanks p { font: 800 1.6rem/1.2 var(--display); letter-spacing: -0.02em; margin: 0 0 1rem; text-wrap: balance; }
+.thanks .demo { font: 500 0.9rem/1.4 var(--body); letter-spacing: 0; }
+.linkish { background: none; color: var(--ink); border: 0; box-shadow: none; padding: 0; text-decoration: underline; font: 700 1rem var(--body); justify-self: center; }
+.linkish:hover { transform: none; box-shadow: none; }
+
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+@media (prefers-reduced-motion: reduce) { .choice span, button { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">We’re getting hitched!</span>
+    <h1><span>Jordan</span><span class="and">&amp;</span><span>Cindy</span></h1>
+    <p class="sub">Come celebrate with us by the bay. It won’t be the same without you.</p>
+  </header>
+
+  <main>
+    <div class="stickers">
+      <div class="sticker block">
+        <h2>When</h2>
+        <p class="big">Sat 24 April 2027</p>
+        <p>Ceremony at 2 pm sharp</p>
+        <a data-calendar href="#" target="_blank" rel="noopener">Add to calendar →</a>
+      </div>
+      <div class="sticker block">
+        <h2>Where</h2>
+        <p class="big">The Coastal Chapel</p>
+        <p>Little Bay</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Coastal+Chapel+Little+Bay" target="_blank" rel="noopener">Get directions →</a>
+      </div>
+      <div class="sticker block">
+        <h2>Countdown</h2>
+        <p class="num" data-countdown-number>–</p>
+        <p>sleeps to go</p>
+      </div>
+    </div>
+
+    <section class="rsvp block" id="rsvp">
+      <h2>You in?</h2>
+      <p class="by">Let us know by 1 March 2027.</p>
+
+      <form data-rsvp novalidate>
+        <input type="hidden" name="design" value="playful">
+        <div class="trap" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div>
+          <label for="guest_name">Your name(s)</label>
+          <input id="guest_name" name="guest_name" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <fieldset>
+          <legend>Coming?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="attending" value="yes" id="att-yes" required><span>Wouldn’t miss it!</span></label>
+            <label class="choice"><input type="radio" name="attending" value="no" id="att-no"><span>Can’t, sadly</span></label>
+          </div>
+        </fieldset>
+        <div class="reveal" data-if-attending hidden>
+          <div>
+            <label for="guests">How many of you?</label>
+            <select id="guests" name="guests">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            </select>
+          </div>
+          <div>
+            <label for="dietary">Anything you can’t eat? <span class="hint">(optional)</span></label>
+            <input id="dietary" name="dietary" type="text">
+          </div>
+        </div>
+        <div>
+          <label for="message">Song request or a note <span class="hint">(optional)</span></label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+        <button type="submit">Send it!</button>
+        <p class="status" data-status role="status"></p>
+      </form>
+
+      <div class="thanks" data-thanks hidden>
+        <p data-thanks-msg></p>
+        <p class="demo" data-demo>Preview mode: this reply was not saved.</p>
+        <button type="button" class="linkish" data-again>Send another reply</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="wedding.js"></script>
+<script>
+// Confetti burst when someone accepts.
+document.addEventListener('rsvp:sent', function (e) {
+  if (e.detail.attending !== 'yes' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('confetti'), ctx = c.getContext('2d');
+  var r = window.devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+  c.width = w * r; c.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+  var colors = ['#f0532f', '#ffd23f', '#6fd6b3', '#1e1b4b', '#ffffff'];
+  var bits = [];
+  for (var i = 0; i < 160; i++) bits.push({
+    x: w / 2, y: h * 0.55, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 16 - 4,
+    s: 6 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - 0.5) * 0.3,
+    c: colors[i % colors.length]
+  });
+  var t0 = performance.now();
+  (function frame(t) {
+    ctx.clearRect(0, 0, w, h);
+    bits.forEach(function (b) {
+      b.vy += 0.35; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.a += b.va;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a);
+      ctx.fillStyle = b.c; ctx.strokeStyle = '#1e1b4b'; ctx.lineWidth = 1.5;
+      ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); ctx.strokeRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+      ctx.restore();
+    });
+    if (t - t0 < 3500) requestAnimationFrame(frame); else ctx.clearRect(0, 0, w, h);
+  })(t0);
+});
+</script>
+</body>
+</html>
