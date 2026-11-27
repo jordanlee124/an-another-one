@@ -4,9 +4,9 @@
    small preview bar for comparing; the final link (no #) shows no bar. */
 (function () {
   var PHOTOS = {
-    park:  { label: 'Park',  src: 'photos/park.jpg',  pos: '50% 38%', alt: 'Jordan and Cindy walking hand in hand under the trees' },
-    beach: { label: 'Beach', src: 'photos/beach.jpg', pos: '50% 42%', alt: 'Jordan and Cindy holding sparklers on the beach at dusk' },
-    steps: { label: 'Steps', src: 'photos/steps.jpg', pos: '55% 45%', alt: 'Jordan and Cindy in sunglasses on sandstone steps scattered with jacaranda petals' }
+    park:  { label: 'Park',  src: 'photos/park.jpg',  pos: '50% 38%', alt: 'Jordan and Lena walking hand in hand under the trees' },
+    beach: { label: 'Beach', src: 'photos/beach.jpg', pos: '50% 42%', alt: 'Jordan and Lena holding sparklers on the beach at dusk' },
+    steps: { label: 'Steps', src: 'photos/steps.jpg', pos: '55% 45%', alt: 'Jordan and Lena in sunglasses on sandstone steps scattered with jacaranda petals' }
   };
   var bar;
 

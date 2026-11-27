@@ -1,4 +1,4 @@
-# Jordan & Cindy wedding invite
+# Jordan & Lena wedding invite
 
 All designs share one settings file (`wedding.js`).
 

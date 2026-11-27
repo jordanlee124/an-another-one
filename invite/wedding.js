@@ -2,7 +2,7 @@
    Wedding details: edit these once and every design picks them up.
    ------------------------------------------------------------------ */
 window.WEDDING = {
-  couple: 'Jordan & Cindy',
+  couple: 'Jordan & Lena',
   // Ceremony start and an approximate finish, with the local UTC offset.
   // +10:00 is Sydney time in April (daylight saving has ended by then).
   start: '2027-04-24T14:00:00+10:00',
